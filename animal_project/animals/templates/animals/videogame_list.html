@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+
+<body>
+    <h1>Видеоигры</h1>
+    <form method="get">
+        <input type="text" name="search" value="{{ search_query }}" placeholder="поиск по имени или платформе">
+        <button type="submit">Поиск</button>
+    </form>
+    {% if videogames %}
+    <table>
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Платформа</th>
+                <th>Жанр</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for videogame in videogames %}
+            <tr>
+                <td>{{videogame.get_name}}</td>
+                <td>{{videogame.get_platform}}</td>
+                <td>{{videogame.get_genre}}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Нет результатов</p>
+    {% endif %}
+</body>
+
+</html>

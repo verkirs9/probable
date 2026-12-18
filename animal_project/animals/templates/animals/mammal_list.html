@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'animals/styles.css' %}">
+</head>
+
+<body>
+    <h1>Млекопитающие</h1>
+    <form method="get">
+        <input type="text" name="search" value="{{ search_query }}" placeholder="поиск по имени или обитания">
+        <button type="submit">Поиск</button>
+    </form>
+    {% if mammals %}
+    <table>
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Обитание</th>
+                <th>Цвет шерсти</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for mammal in mammals %}
+            <tr>
+                <td>{{mammal.get_name}}</td>
+                <td>{{mammal.get_habitat}}</td>
+                <td>{{mammal.get_fur_color}}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Нет результатов</p>
+    {% endif %}
+</body>
+
+</html>

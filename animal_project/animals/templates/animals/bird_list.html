@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'animals/styles.css' %}">
+</head>
+
+<body>
+    <h1>Птицы</h1>
+    <form method="get">
+        <input type="text" name="search" value="{{ search_query }}" placeholder="ПОиск по имени или размаху крыльев">
+        <button type="submit">poisk</button>
+    </form>
+    {% if birds %}
+    <table>
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Обитание</th>
+                <th>Размах крыльев</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for bird in birds %}
+            <tr>
+                <td>{{bird.get_name}}</td>
+                <td>{{bird.get_habitat}}</td>
+                <td>{{bird.get_wing_span}}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Нет результатов</p>
+    {% endif %}
+</body>
+
+</html>

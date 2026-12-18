@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'animals/styles.css' %}">
+</head>
+
+<body>
+    <h1>Настольные игры</h1>
+    <form method="get">
+        <input type="text" name="search" value="{{ search_query }}" placeholder="поиск по имени или количеству игроков">
+        <button type="submit">Поиск</button>
+    </form>
+    {% if tablegames %}
+    <table>
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Игроки</th>
+                <th>Продолжительность</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tablegame in tablegames %}
+            <tr>
+                <td>{{tablegame.get_name}}</td>
+                <td>{{tablegame.get_playercount}}</td>
+                <td>{{tablegame.get_duration}}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Нет результатов</p>
+    {% endif %}
+</body>
+
+</html>
